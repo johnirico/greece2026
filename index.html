@@ -1,0 +1,395 @@
+html_code = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Greece Family Travel Guide</title>
+    <!-- iOS / PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="apple-touch-icon" href="https://fav.farm/🇬🇷">
+    <link rel="icon" href="https://fav.farm/🇬🇷">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #2563eb;
+            --text: #1e293b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --danger-bg: #fef2f2;
+            --danger-border: #ef4444;
+            --danger-text: #991b1b;
+            --success-bg: #f0fdf4;
+            --success-border: #22c55e;
+            --success-text: #14532d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .meta-info {
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 6px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .alert-card {
+            background: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .alert-card h2 {
+            font-size: 0.95rem;
+            color: var(--danger-text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .alert-card p, .alert-card ul {
+            font-size: 0.82rem;
+            color: var(--danger-text);
+            line-height: 1.4;
+        }
+
+        .alert-card ul {
+            list-style: none;
+        }
+
+        .alert-card li {
+            margin-top: 4px;
+        }
+
+        .tip-box {
+            background: var(--success-bg);
+            border-left: 3px solid var(--success-border);
+            color: var(--success-text);
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 10px 0 4px 0;
+        }
+
+        p, li {
+            font-size: 0.83rem;
+            line-height: 1.45;
+            color: #334155;
+        }
+
+        ul {
+            padding-left: 16px;
+            margin-bottom: 6px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* Action Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 2px;
+            margin-right: 4px;
+            transition: background 0.2s;
+        }
+
+        .btn-call {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-map {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-action-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🇬🇷 GREECE FAMILY GUIDE</h1>
+        <p>Porto Rafti • Lefkakia • Lavrio</p>
+        <div class="meta-info">Sept 1 – 14 | 2 Adults + Toddler (3.5y) + Infant (9m)</div>
+    </header>
+
+    <!-- EMERGENCY NUMBERS -->
+    <div class="alert-card">
+        <h2>🚨 Emergency Hotlines</h2>
+        <ul>
+            <li><strong>European Emergency:</strong> <a href="tel:112" class="btn btn-call">📞 Call 112</a></li>
+            <li><strong>Ambulance (EKAV):</strong> <a href="tel:166" class="btn btn-call">📞 Call 166</a></li>
+            <li><strong>SOS Doctors (24/7 Hotel Visits):</strong> <a href="tel:+302108211888" class="btn btn-call">📞 Call +30 210 8211888</a></li>
+        </ul>
+    </div>
+
+    <!-- 1. PORTO RAFTI -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">📍 1. Porto Rafti</div>
+            <span class="badge">Sept 1 – Sept 4</span>
+        </div>
+
+        <h3>🏥 Medical Care</h3>
+        <p><strong>Markopoulo Health Center:</strong> 10 mins away. 24/7 public urgent care & basic pediatrics.</p>
+        <div class="btn-action-container">
+            <a href="tel:+302299320511" class="btn btn-call">📞 +30 22993 20511</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Markopoulo+Health+Center+Greece" target="_blank" class="btn btn-map">📍 Google Maps</a>
+        </div>
+
+        <p><strong>Diagnosis Porto Rafti Clinic:</strong> Outpatient GP clinic on main avenue.</p>
+        <div class="btn-action-container">
+            <a href="tel:+302299085404" class="btn btn-call">📞 +30 22990 85404</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Diagnosis+Porto+Rafti" target="_blank" class="btn btn-map">📍 Google Maps</a>
+        </div>
+
+        <p><strong>Pharmacies:</strong> Situated along Porto Rafti Avenue & central square. Door schedules post night/weekend duty shifts.</p>
+    </div>
+
+    <!-- DRIVE 1 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">🚗 Drive #1: To Lefkakia</div>
+            <span class="badge">Sept 4 (~2.5 hrs)</span>
+        </div>
+
+        <h3>1. Corinth Canal Submersible Bridge</h3>
+        <p>~1h 15m in. Kids love watching the Isthmia bridge sink for boats and rise for car traffic. Flat, stroller-friendly with cafes.</p>
+        <div class="btn-action-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=Isthmia+Submersible+Bridge" target="_blank" class="btn btn-map">📍 Isthmia Bridge Map</a>
+        </div>
+
+        <h3>2. Ancient Corinth Village</h3>
+        <p>~10m past canal. Pedestrianized tree-shaded square. Car-free space for toddlers to run safely, plus shaded tavernas.</p>
+        <div class="btn-action-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=Ancient+Corinth+Village+Square" target="_blank" class="btn btn-map">📍 Ancient Corinth Map</a>
+        </div>
+    </div>
+
+    <!-- 2. LEFKAKIA & NAFPLIO -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">📍 2. Lefkakia & Nafplio</div>
+            <span class="badge">Sept 4 – Sept 10</span>
+        </div>
+
+        <h3>🏥 Medical & Health</h3>
+        <p><strong>Nafplio General Hospital:</strong> 8 mins away. 24/7 ER & Pediatrics department.</p>
+        <div class="btn-action-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=Nafplio+General+Hospital" target="_blank" class="btn btn-map">📍 Hospital Map</a>
+        </div>
+
+        <p><strong>Pediatricians:</strong> Dr. Mattheopoulou (Asklipiou 1) or Dr. Zoumpou (Argous 38A).</p>
+        <p><strong>Pharmacies:</strong> Along Aria/Asklipiou road (5 mins away).</p>
+
+        <h3>🛒 Supermarkets & Bakeries</h3>
+        <ul>
+            <li><strong>Sklavenitis (Nafplio):</strong> Large supermarket with full baby formula & gear selection. <a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Lidl / AB Vassilopoulos:</strong> On Asklipiou Rd (Aria), 5 mins away.</li>
+            <li><strong>Katsiginis Bakery (Aria):</strong> Fresh sourdough, spanakopita, toddler soft biscuits. <a href="https://www.google.com/maps/search/?api=1&query=Katsiginis+Bakery+Aria" target="_blank" class="btn btn-map">📍 Map</a></li>
+        </ul>
+
+        <h3>🏖️ Baby & Toddler Beaches</h3>
+        <ul>
+            <li><strong>Tolo Beach (Psili Ammos):</strong> Knee-deep, warm, fine sand. <a href="https://www.google.com/maps/search/?api=1&query=Tolo+Beach+Psili+Ammos" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Karathona Beach:</strong> Eucalyptus shade, shallow horseshoe bay. <a href="https://www.google.com/maps/search/?api=1&query=Karathona+Beach+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Vivari Bay:</strong> Quiet lagoon with tables right in the sand. <a href="https://www.google.com/maps/search/?api=1&query=Vivari+Bay" target="_blank" class="btn btn-map">📍 Map</a></li>
+        </ul>
+
+        <h3>🎡 Activities & Family Tavernas</h3>
+        <ul>
+            <li><strong>Fougaro Art Center:</strong> 5 mins away. Green yards, family cafe, clean baby facilities. <a href="https://www.google.com/maps/search/?api=1&query=Fougaro+Art+Center+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Nafplio Old Town:</strong> Car-free Syntagma Sq, gelato, land train.</li>
+            <li><strong>Tavernas:</strong> <em>To Kastro tis Monemvasias</em> (Lefkakia), <em>Kavalaris Corner</em> (Nafplio), <em>Taverna Gorgona</em> (Vivari).</li>
+        </ul>
+
+        <div class="tip-box">
+            💡 <strong>Water Note:</strong> Tap water is high in minerals. Use bottled water for drinking & baby formula.
+        </div>
+    </div>
+
+    <!-- DRIVE 2 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">🚗 Drive #2: To Lavrio</div>
+            <span class="badge">Sept 10 (~2h 15m)</span>
+        </div>
+
+        <h3>1. Kineta Beach Promenade</h3>
+        <p>~1 hour in. Flat coastal path along calm water right off A8. Shaded cafes (Kavo / Anemos) with high chairs.</p>
+        <div class="btn-action-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kineta+Beach+Promenade" target="_blank" class="btn btn-map">📍 Kineta Map</a>
+        </div>
+
+        <h3>2. Elefsina Waterfront</h3>
+        <p>~1h 25m in. Wide, car-free coastal pedestrian zone with trees & benches.</p>
+        <div class="btn-action-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=Elefsina+Waterfront+Pedestrian" target="_blank" class="btn btn-map">📍 Elefsina Map</a>
+        </div>
+    </div>
+
+    <!-- 3. LAVRIO -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">📍 3. Lavrio & S. Attica</div>
+            <span class="badge">Sept 10 – Sept 14</span>
+        </div>
+
+        <h3>🏥 Medical & Health</h3>
+        <p><strong>Lavrio Health Center:</strong> 24/7 primary urgent care in town center.</p>
+        <div class="btn-action-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=Lavrio+Health+Center" target="_blank" class="btn btn-map">📍 Health Center Map</a>
+        </div>
+        <p><strong>Pediatric Hospitals:</strong> Asklepieio Voula (~35 mins) or Agia Sofia Children's Hospital (~45 mins).</p>
+
+        <h3>🛒 Supermarkets & Bakeries</h3>
+        <ul>
+            <li><strong>Sklavenitis (Lavrio):</strong> Main town square (Iroon Polytechneiou). <a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Lidl:</strong> 5 mins north on Keratea-Lavrio road.</li>
+            <li><strong>Vamvakousis Bakery:</strong> Fresh breads & sesame rings (koulouria). <a href="https://www.google.com/maps/search/?api=1&query=Vamvakousis+Bakery+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></li>
+        </ul>
+
+        <h3>🏖️ Baby & Toddler Beaches</h3>
+        <ul>
+            <li><strong>Pounta Zeza:</strong> Blue Flag, protected from wind, natural shade trees. <a href="https://www.google.com/maps/search/?api=1&query=Pounta+Zeza+Beach" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Asimaki Beach:</strong> Quiet cove, gentle entry & tavern. <a href="https://www.google.com/maps/search/?api=1&query=Asimaki+Beach+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Charakas & Anavyssos:</strong> Wide bays, ultra-shallow water, easy parking.</li>
+        </ul>
+
+        <h3>🎡 Activities & Family Tavernas</h3>
+        <ul>
+            <li><strong>Cape Sounion:</strong> 12 mins away. Late afternoon view. (Use baby carrier instead of stroller). <a href="https://www.google.com/maps/search/?api=1&query=Temple+of+Poseidon+Sounion" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Attica Zoo (Spata):</strong> 35 mins. Wide paved paths, petting zoo. <a href="https://www.google.com/maps/search/?api=1&query=Attica+Zoological+Park" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li><strong>Tavernas:</strong> <em>To Pezodromio</em> / <em>Ta Psaradika</em> (Lavrio Port), <em>O Ilias</em> (Sounio Beach).</li>
+        </ul>
+
+        <div class="tip-box">
+            ✈️ <strong>Airport Distance:</strong> Lavrio is only 30 mins from Athens Airport (ATH).
+        </div>
+    </div>
+
+    <footer>
+        <p>Have a safe & wonderful family vacation in Greece! 🇬🇷</p>
+    </footer>
+
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("HTML file index.html successfully created.")
