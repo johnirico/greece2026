@@ -1,4 +1,4 @@
-html_code = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -157,7 +157,9 @@ html_code = """<!DOCTYPE html>
             font-size: 0.9rem;
             font-weight: 700;
             color: #0f172a;
-            margin: 10px 0 4px 0;
+            margin: 12px 0 4px 0;
+            border-left: 3px solid var(--accent);
+            padding-left: 6px;
         }
 
         p, li {
@@ -172,7 +174,16 @@ html_code = """<!DOCTYPE html>
         }
 
         li {
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        .item-block {
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #1e293b;
         }
 
         /* Action Buttons */
@@ -180,9 +191,9 @@ html_code = """<!DOCTYPE html>
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.75rem;
+            padding: 3px 7px;
+            border-radius: 5px;
+            font-size: 0.72rem;
             font-weight: 600;
             text-decoration: none;
             margin-top: 2px;
@@ -206,7 +217,7 @@ html_code = """<!DOCTYPE html>
             display: flex;
             flex-wrap: wrap;
             gap: 4px;
-            margin-top: 4px;
+            margin-top: 3px;
             margin-bottom: 6px;
         }
 
@@ -244,19 +255,64 @@ html_code = """<!DOCTYPE html>
         </div>
 
         <h3>🏥 Medical Care</h3>
-        <p><strong>Markopoulo Health Center:</strong> 10 mins away. 24/7 public urgent care & basic pediatrics.</p>
-        <div class="btn-action-container">
-            <a href="tel:+302299320511" class="btn btn-call">📞 +30 22993 20511</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Markopoulo+Health+Center+Greece" target="_blank" class="btn btn-map">📍 Google Maps</a>
+        <div class="item-block">
+            <div class="item-title">Markopoulo Health Center</div>
+            <p>10 mins away. 24/7 public urgent care & basic pediatrics.</p>
+            <div class="btn-action-container">
+                <a href="tel:+302299320511" class="btn btn-call">📞 +30 22993 20511</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Markopoulo+Health+Center+Greece" target="_blank" class="btn btn-map">📍 Map</a>
+            </div>
+        </div>
+        <div class="item-block">
+            <div class="item-title">Diagnosis Porto Rafti Clinic</div>
+            <p>Outpatient GP clinic on main avenue.</p>
+            <div class="btn-action-container">
+                <a href="tel:+302299085404" class="btn btn-call">📞 +30 22990 85404</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Diagnosis+Porto+Rafti" target="_blank" class="btn btn-map">📍 Map</a>
+            </div>
+        </div>
+        <div class="item-block">
+            <div class="item-title">Pharmacies</div>
+            <p>Along Porto Rafti Avenue & central square. Door schedules post night/weekend duty shifts.</p>
         </div>
 
-        <p><strong>Diagnosis Porto Rafti Clinic:</strong> Outpatient GP clinic on main avenue.</p>
-        <div class="btn-action-container">
-            <a href="tel:+302299085404" class="btn btn-call">📞 +30 22990 85404</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Diagnosis+Porto+Rafti" target="_blank" class="btn btn-map">📍 Google Maps</a>
-        </div>
+        <h3>🛒 Supermarkets & Bakeries</h3>
+        <ul>
+            <li>
+                <strong>Sklavenitis Porto Rafti:</strong> Full baby section (formula, diapers, snacks).
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Porto+Rafti" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>AB Vassilopoulos / Lidl:</strong> On main avenue into town.
+            </li>
+            <li>
+                <strong>To Choriatiko Bakery:</strong> 24/7 fresh bread, spanakopita, toddler snacks.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=To+Choriatiko+Porto+Rafti" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+        </ul>
 
-        <p><strong>Pharmacies:</strong> Situated along Porto Rafti Avenue & central square. Door schedules post night/weekend duty shifts.</p>
+        <h3>🏖️ Baby & Toddler Beaches</h3>
+        <ul>
+            <li>
+                <strong>Avlaki Beach:</strong> Blue Flag, organized, very shallow calm waters & shade.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Avlaki+Beach+Porto+Rafti" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Erotospilia Beach:</strong> Scenic cove (best visited early morning to beat crowd).
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Erotospilia+Beach" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Agios Spyridon Beach:</strong> Soft sand, protected bay, near waterfront cafes.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Agios+Spyridon+Beach+Porto+Rafti" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+        </ul>
+
+        <h3>🎡 Activities & Family Tavernas</h3>
+        <ul>
+            <li><strong>Porto Rafti Waterfront Promenade:</strong> Wide, flat, stroller-friendly walk along the bay.</li>
+            <li><strong>Kazba Bar-Restaurant:</strong> All-day seafront spot with high chairs and toddler-friendly food.</li>
+            <li><strong>Fiki Fiki & Kalos Irishes Taverna:</strong> Fresh seafood & Greek staples right on the water.</li>
+        </ul>
     </div>
 
     <!-- DRIVE 1 -->
@@ -267,13 +323,13 @@ html_code = """<!DOCTYPE html>
         </div>
 
         <h3>1. Corinth Canal Submersible Bridge</h3>
-        <p>~1h 15m in. Kids love watching the Isthmia bridge sink for boats and rise for car traffic. Flat, stroller-friendly with cafes.</p>
+        <p>~1h 15m in. Watch the Isthmia bridge sink for boats. Flat, stroller-friendly area with waterfront cafes.</p>
         <div class="btn-action-container">
             <a href="https://www.google.com/maps/search/?api=1&query=Isthmia+Submersible+Bridge" target="_blank" class="btn btn-map">📍 Isthmia Bridge Map</a>
         </div>
 
         <h3>2. Ancient Corinth Village</h3>
-        <p>~10m past canal. Pedestrianized tree-shaded square. Car-free space for toddlers to run safely, plus shaded tavernas.</p>
+        <p>~10m past canal. Pedestrianized tree-shaded square. Safe car-free space for toddlers to stretch legs.</p>
         <div class="btn-action-container">
             <a href="https://www.google.com/maps/search/?api=1&query=Ancient+Corinth+Village+Square" target="_blank" class="btn btn-map">📍 Ancient Corinth Map</a>
         </div>
@@ -287,33 +343,63 @@ html_code = """<!DOCTYPE html>
         </div>
 
         <h3>🏥 Medical & Health</h3>
-        <p><strong>Nafplio General Hospital:</strong> 8 mins away. 24/7 ER & Pediatrics department.</p>
-        <div class="btn-action-container">
-            <a href="https://www.google.com/maps/search/?api=1&query=Nafplio+General+Hospital" target="_blank" class="btn btn-map">📍 Hospital Map</a>
+        <div class="item-block">
+            <div class="item-title">Nafplio General Hospital</div>
+            <p>8 mins away. 24/7 ER & Pediatrics department.</p>
+            <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Nafplio+General+Hospital" target="_blank" class="btn btn-map">📍 Map</a></div>
         </div>
-
         <p><strong>Pediatricians:</strong> Dr. Mattheopoulou (Asklipiou 1) or Dr. Zoumpou (Argous 38A).</p>
         <p><strong>Pharmacies:</strong> Along Aria/Asklipiou road (5 mins away).</p>
 
         <h3>🛒 Supermarkets & Bakeries</h3>
         <ul>
-            <li><strong>Sklavenitis (Nafplio):</strong> Large supermarket with full baby formula & gear selection. <a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Lidl / AB Vassilopoulos:</strong> On Asklipiou Rd (Aria), 5 mins away.</li>
-            <li><strong>Katsiginis Bakery (Aria):</strong> Fresh sourdough, spanakopita, toddler soft biscuits. <a href="https://www.google.com/maps/search/?api=1&query=Katsiginis+Bakery+Aria" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li>
+                <strong>Sklavenitis (Nafplio):</strong> Large supermarket with full baby gear & formula selection.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li><strong>Lidl & AB Vassilopoulos:</strong> On Asklipiou Rd (Aria), 5 mins away.</li>
+            <li>
+                <strong>Katsiginis Bakery (Aria):</strong> Fresh sourdough, spanakopita, toddler soft biscuits.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Katsiginis+Bakery+Aria" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
         </ul>
 
         <h3>🏖️ Baby & Toddler Beaches</h3>
         <ul>
-            <li><strong>Tolo Beach (Psili Ammos):</strong> Knee-deep, warm, fine sand. <a href="https://www.google.com/maps/search/?api=1&query=Tolo+Beach+Psili+Ammos" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Karathona Beach:</strong> Eucalyptus shade, shallow horseshoe bay. <a href="https://www.google.com/maps/search/?api=1&query=Karathona+Beach+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Vivari Bay:</strong> Quiet lagoon with tables right in the sand. <a href="https://www.google.com/maps/search/?api=1&query=Vivari+Bay" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li>
+                <strong>Tolo Beach (Psili Ammos):</strong> Knee-deep, warm, fine sand.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Tolo+Beach+Psili+Ammos" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Karathona Beach:</strong> Eucalyptus shade, shallow horseshoe bay.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Karathona+Beach+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Vivari Bay:</strong> Quiet lagoon with taverna tables right in the sand.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Vivari+Bay" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Plaka Drepanou:</strong> Calm water, pebbly entrance, plenty of beach chairs.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Plaka+Drepanou+Beach" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
         </ul>
 
         <h3>🎡 Activities & Family Tavernas</h3>
         <ul>
-            <li><strong>Fougaro Art Center:</strong> 5 mins away. Green yards, family cafe, clean baby facilities. <a href="https://www.google.com/maps/search/?api=1&query=Fougaro+Art+Center+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Nafplio Old Town:</strong> Car-free Syntagma Sq, gelato, land train.</li>
-            <li><strong>Tavernas:</strong> <em>To Kastro tis Monemvasias</em> (Lefkakia), <em>Kavalaris Corner</em> (Nafplio), <em>Taverna Gorgona</em> (Vivari).</li>
+            <li>
+                <strong>Fougaro Art Center:</strong> 5 mins away. Green yards, family cafe, clean baby facilities.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Fougaro+Art+Center+Nafplio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li><strong>Nafplio Old Town & Syntagma Sq:</strong> Car-free marble square, gelato shops, land train tour.</li>
+            <li><strong>Arvanitia Promenade Walk:</strong> Paved cliffside stroll under Palamidi (best with baby carrier).</li>
+            <li>
+                <strong>Family Tavernas:</strong>
+                <ul>
+                    <li><em>To Kastro tis Monemvasias</em> (Lefkakia village center)</li>
+                    <li><em>Kavalaris Corner</em> (Nafplio town edge)</li>
+                    <li><em>Taverna Gorgona</em> (Vivari beachfront)</li>
+                </ul>
+            </li>
         </ul>
 
         <div class="tip-box">
@@ -329,7 +415,7 @@ html_code = """<!DOCTYPE html>
         </div>
 
         <h3>1. Kineta Beach Promenade</h3>
-        <p>~1 hour in. Flat coastal path along calm water right off A8. Shaded cafes (Kavo / Anemos) with high chairs.</p>
+        <p>~1 hour in. Flat coastal path along calm water off A8. Shaded cafes (Kavo / Anemos) with high chairs.</p>
         <div class="btn-action-container">
             <a href="https://www.google.com/maps/search/?api=1&query=Kineta+Beach+Promenade" target="_blank" class="btn btn-map">📍 Kineta Map</a>
         </div>
@@ -349,31 +435,75 @@ html_code = """<!DOCTYPE html>
         </div>
 
         <h3>🏥 Medical & Health</h3>
-        <p><strong>Lavrio Health Center:</strong> 24/7 primary urgent care in town center.</p>
-        <div class="btn-action-container">
-            <a href="https://www.google.com/maps/search/?api=1&query=Lavrio+Health+Center" target="_blank" class="btn btn-map">📍 Health Center Map</a>
+        <div class="item-block">
+            <div class="item-title">Lavrio Health Center</div>
+            <p>24/7 primary urgent care in town center.</p>
+            <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Lavrio+Health+Center" target="_blank" class="btn btn-map">📍 Map</a></div>
         </div>
         <p><strong>Pediatric Hospitals:</strong> Asklepieio Voula (~35 mins) or Agia Sofia Children's Hospital (~45 mins).</p>
 
         <h3>🛒 Supermarkets & Bakeries</h3>
         <ul>
-            <li><strong>Sklavenitis (Lavrio):</strong> Main town square (Iroon Polytechneiou). <a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li>
+                <strong>Sklavenitis (Lavrio):</strong> Main town square (Iroon Polytechneiou).
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Sklavenitis+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
             <li><strong>Lidl:</strong> 5 mins north on Keratea-Lavrio road.</li>
-            <li><strong>Vamvakousis Bakery:</strong> Fresh breads & sesame rings (koulouria). <a href="https://www.google.com/maps/search/?api=1&query=Vamvakousis+Bakery+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></li>
+            <li>
+                <strong>Vamvakousis Bakery:</strong> Fresh breads & sesame rings (koulouria).
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Vamvakousis+Bakery+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
         </ul>
 
         <h3>🏖️ Baby & Toddler Beaches</h3>
         <ul>
-            <li><strong>Pounta Zeza:</strong> Blue Flag, protected from wind, natural shade trees. <a href="https://www.google.com/maps/search/?api=1&query=Pounta+Zeza+Beach" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Asimaki Beach:</strong> Quiet cove, gentle entry & tavern. <a href="https://www.google.com/maps/search/?api=1&query=Asimaki+Beach+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Charakas & Anavyssos:</strong> Wide bays, ultra-shallow water, easy parking.</li>
+            <li>
+                <strong>Pounta Zeza Beach:</strong> Blue Flag, protected from wind, natural shade trees.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Pounta+Zeza+Beach" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Asimaki Beach:</strong> Quiet cove, gentle entry & beachfront tavern.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Asimaki+Beach+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Charakas & Anavyssos Beaches:</strong> Wide bays, ultra-shallow water, easy parking.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Anavyssos+Beach" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Legrena Beach:</strong> Fine sand, soft slope, uncrowded atmosphere.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Legrena+Beach" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
         </ul>
 
-        <h3>🎡 Activities & Family Tavernas</h3>
+        <h3>🎡 Activities & Family Sights</h3>
         <ul>
-            <li><strong>Cape Sounion:</strong> 12 mins away. Late afternoon view. (Use baby carrier instead of stroller). <a href="https://www.google.com/maps/search/?api=1&query=Temple+of+Poseidon+Sounion" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Attica Zoo (Spata):</strong> 35 mins. Wide paved paths, petting zoo. <a href="https://www.google.com/maps/search/?api=1&query=Attica+Zoological+Park" target="_blank" class="btn btn-map">📍 Map</a></li>
-            <li><strong>Tavernas:</strong> <em>To Pezodromio</em> / <em>Ta Psaradika</em> (Lavrio Port), <em>O Ilias</em> (Sounio Beach).</li>
+            <li>
+                <strong>Lavrio Technological Cultural Park:</strong> Restored industrial complex with open yards & space for strollers.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Technological+Cultural+Park+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Mineralogical Museum of Lavrio:</strong> Short, intriguing visit showcasing historic local minerals.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Mineralogical+Museum+Lavrio" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Lavrio Port & Marina Walk:</strong> Wide, flat marina promenade to watch yachts and sailboats.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Lavrio+Port" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Temple of Poseidon (Cape Sounion):</strong> 12 mins away. Late afternoon view. (Use baby carrier).
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Temple+of+Poseidon+Sounion" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+            <li>
+                <strong>Attica Zoological Park (Spata):</strong> 35 mins away. Wide paved paths & petting zoo.
+                <div class="btn-action-container"><a href="https://www.google.com/maps/search/?api=1&query=Attica+Zoological+Park" target="_blank" class="btn btn-map">📍 Map</a></div>
+            </li>
+        </ul>
+
+        <h3>🍽️ Family Tavernas</h3>
+        <ul>
+            <li><strong>To Pezodromio:</strong> Casual seafood & meat in town pedestrian zone.</li>
+            <li><strong>Ta Psaradika:</strong> Fresh fish overlooking the fishing harbor.</li>
+            <li><strong>O Ilias (Sounio):</strong> Seafront dining with shallow beach access.</li>
         </ul>
 
         <div class="tip-box">
@@ -387,9 +517,3 @@ html_code = """<!DOCTYPE html>
 
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("HTML file index.html successfully created.")
